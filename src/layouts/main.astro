@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css"
+import "@/styles/classic.css"
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -9,7 +10,7 @@ const structuredData = {
   image: "https://www.hamzahalfarisi.web.id/og-image.svg",
   jobTitle: "Front-End Developer",
   description:
-    "Frontend Developer focused on building reliable web products for banking, payments, and business systems with strong attention to performance, testing, and maintainable UI architecture.",
+    "Frontend developer in Jakarta working on digital banking and payment applications.",
   email: "mailto:fariez8@gmail.com",
   address: {
     "@type": "PostalAddress",
@@ -46,7 +47,7 @@ const structuredData = {
     <meta name="viewport" content="width=device-width" />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Hamzah Al Farisi" />
-    <meta name="theme-color" content="#f7f2ea" />
+    <meta name="theme-color" content="#006d70" />
     <meta
       name="description"
       content="Hamzah Al Farisi is a Front-End Developer focused on building reliable web products for banking, payments, and business systems with strong attention to performance, testing, and maintainable UI architecture."
@@ -62,7 +63,7 @@ const structuredData = {
     <meta property="og:title" content="Hamzah Al Farisi | Front-End Developer" />
     <meta
       property="og:description"
-      content="Frontend Developer focused on reliable web products for banking, payments, and business systems."
+      content="Frontend developer in Jakarta. Selected work includes BRI’s NDS Payment Engine and Maybank’s M2U ID Web."
     />
     <meta property="og:url" content="https://www.hamzahalfarisi.web.id/" />
     <meta property="og:image" content="https://www.hamzahalfarisi.web.id/og-image.svg" />
@@ -71,7 +72,7 @@ const structuredData = {
     <meta name="twitter:title" content="Hamzah Al Farisi | Front-End Developer" />
     <meta
       name="twitter:description"
-      content="Frontend Developer focused on reliable web products for banking, payments, and business systems."
+      content="Frontend developer in Jakarta. Selected work includes BRI’s NDS Payment Engine and Maybank’s M2U ID Web."
     />
     <meta name="twitter:image" content="https://www.hamzahalfarisi.web.id/og-image.svg" />
     <script
@@ -84,7 +85,7 @@ const structuredData = {
     <slot />
     <button
       type="button"
-      class="pointer-events-none fixed right-4 bottom-4 z-50 inline-flex translate-y-4 items-center gap-2 rounded-full border border-[#1b1b1b]/10 bg-white/92 px-4 py-3 text-sm font-semibold text-[#1b1b1b] opacity-0 shadow-[0_16px_38px_rgba(19,25,38,0.14)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#8f4714] sm:right-6 sm:bottom-6 hover:cursor-pointer"
+      class="classic-button invisible pointer-events-none fixed right-4 bottom-4 z-50 inline-flex translate-y-4 items-center gap-2 rounded-full border border-[#1b1b1b]/10 bg-white/92 px-4 py-3 text-sm font-semibold text-[#1b1b1b] opacity-0 shadow-[0_16px_38px_rgba(19,25,38,0.14)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#8f4714] sm:right-6 sm:bottom-6 hover:cursor-pointer"
       aria-label="Back to navigation"
       data-scroll-top-button
     >
@@ -138,41 +139,6 @@ const structuredData = {
 
       document.addEventListener("astro:page-load", initGlobalReveal)
 
-      const initStickyNavbarState = () => {
-        const wrappers = document.querySelectorAll("[data-sticky-nav-shell]")
-
-        const updateState = () => {
-          const isScrolled = window.scrollY > 24
-
-          wrappers.forEach((wrapper) => {
-            if (!(wrapper instanceof HTMLElement)) return
-
-            wrapper.classList.toggle("border-transparent", !isScrolled)
-            wrapper.classList.toggle("bg-transparent", !isScrolled)
-            wrapper.classList.toggle("shadow-none", !isScrolled)
-            wrapper.classList.toggle("backdrop-blur-none", !isScrolled)
-
-            wrapper.classList.toggle("border-white/30", isScrolled)
-            wrapper.classList.toggle("bg-white/18", isScrolled)
-            wrapper.classList.toggle("shadow-[0_10px_28px_rgba(22,18,10,0.05)]", isScrolled)
-            wrapper.classList.toggle("backdrop-blur-[14px]", isScrolled)
-          })
-        }
-
-        updateState()
-        window.addEventListener("scroll", updateState, { passive: true })
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initStickyNavbarState, {
-          once: true,
-        })
-      } else {
-        initStickyNavbarState()
-      }
-
-      document.addEventListener("astro:page-load", initStickyNavbarState)
-
       const initScrollTopButton = () => {
         const button = document.querySelector("[data-scroll-top-button]")
         const topTarget = document.querySelector("#home")
@@ -182,6 +148,7 @@ const structuredData = {
 
         const updateVisibility = () => {
           const shouldShow = window.scrollY > 220
+          button.classList.toggle("invisible", !shouldShow)
           button.classList.toggle("pointer-events-none", !shouldShow)
           button.classList.toggle("opacity-0", !shouldShow)
           button.classList.toggle("translate-y-4", !shouldShow)

@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+---
+
+<div class="classic-window">
+  <div class="classic-titlebar">
+    <span class="classic-window-icon" aria-hidden="true"></span>
+    <span>{title}</span>
+  </div>
+  <slot />
+</div>

@@ -1,0 +1,259 @@
+:root {
+  --classic-desktop: #006d70;
+  --classic-face: #d4d0c8;
+  --classic-paper: #f8f7f3;
+  --classic-navy: #142c65;
+  --classic-blue: #265598;
+  --classic-ink: #171717;
+  --classic-raised: inset 1px 1px #fff, inset -1px -1px #292929,
+    inset 2px 2px #eae7de, inset -2px -2px #828079;
+  --classic-sunken: inset 1px 1px #66635e, inset -1px -1px #fff;
+}
+
+html {
+  scroll-padding-top: 7rem;
+}
+
+body {
+  background: var(--classic-desktop);
+  font-family: Tahoma, Verdana, sans-serif;
+}
+
+.classic-desktop {
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
+  padding-block: 1rem 4rem;
+  display: grid;
+  gap: 0.875rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.classic-desktop :where(section[id], footer[id]) {
+  scroll-margin-top: 1rem;
+}
+
+.classic-window {
+  min-width: 0;
+  padding: 4px;
+  background: var(--classic-face);
+  color: var(--classic-ink);
+  box-shadow: var(--classic-raised), 3px 4px #003f41;
+}
+
+.classic-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  background: linear-gradient(90deg, var(--classic-navy), var(--classic-blue));
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.classic-window-icon {
+  width: 0.875rem;
+  height: 0.75rem;
+  border: 1px solid #fff;
+  border-top-width: 3px;
+  background: #92cbc5;
+  box-shadow: 1px 1px #101f40;
+}
+
+.classic-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.classic-nav {
+  max-width: none;
+  background: var(--classic-face);
+  color: var(--classic-ink);
+  box-shadow: none;
+}
+
+.classic-nav a,
+.classic-nav button,
+.classic-button,
+.classic-window :where(section, footer) a[class*="bg-[#8f4714]"],
+.classic-window [data-embla-prev],
+.classic-window [data-embla-next] {
+  color: var(--classic-ink);
+  background: var(--classic-face);
+  border: 0;
+  border-radius: 0;
+  box-shadow: var(--classic-raised);
+  backdrop-filter: none;
+}
+
+.classic-nav a:hover,
+.classic-nav button:hover,
+.classic-button:hover {
+  background: #e9e6dc;
+}
+
+.classic-nav a[aria-current="location"],
+.classic-button:active {
+  background: var(--classic-navy);
+  color: #fff;
+  box-shadow: var(--classic-sunken);
+}
+
+.classic-desktop :is(a, button, input):focus-visible,
+.classic-button:focus-visible {
+  outline: 2px dotted currentColor;
+  outline-offset: -4px;
+}
+
+.classic-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 5vw, 4rem);
+  padding: clamp(1rem, 4vw, 3rem);
+  background: var(--classic-paper);
+  box-shadow: var(--classic-sunken);
+}
+
+.classic-profile {
+  display: grid;
+  gap: 0.5rem;
+  width: min(100%, 260px);
+  margin-inline: auto;
+}
+
+.classic-profile img {
+  width: 100%;
+  height: clamp(155px, 34vw, 250px);
+  object-fit: contain;
+  object-position: center bottom;
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 12%) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(rgb(255 255 255 / 12%) 1px, transparent 1px) 0 0 / 16px 16px,
+    #9bc8c4;
+  border: 2px groove #d4d0c8;
+}
+
+.classic-profile span {
+  padding: 0.5rem;
+  background: var(--classic-face);
+  box-shadow: var(--classic-sunken);
+  font-size: 0.75rem;
+}
+
+.classic-profile span::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-inline-end: 0.5rem;
+  background: #26744a;
+}
+
+.classic-intro {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.classic-intro h1 {
+  color: var(--classic-navy);
+  font-size: clamp(1.9rem, 5vw, 3.8rem);
+  line-height: 1.05;
+  font-weight: bold;
+}
+
+.classic-intro p {
+  max-width: 60ch;
+  line-height: 1.6;
+}
+
+.classic-role {
+  color: var(--classic-navy);
+  font-size: clamp(1rem, 2.4vw, 1.35rem);
+  font-weight: bold;
+}
+
+.classic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+.classic-actions a {
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.classic-window :is(section, footer) {
+  background-color: var(--classic-paper);
+}
+
+.classic-window :is(section, footer, article, [class*="rounded-"]) {
+  border-radius: 0;
+}
+
+.classic-window :is(h2, h3) {
+  letter-spacing: normal;
+  font-weight: bold;
+}
+
+.classic-window h2 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.classic-window h3 {
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+}
+
+.classic-window [class*="text-[#b35a1a]"],
+.classic-window [class*="text-[#a34c16]"] {
+  color: var(--classic-blue);
+}
+
+.classic-window :is(article, .experience-item, .hover-lift):not([aria-roledescription]) {
+  background: var(--classic-face);
+  box-shadow: var(--classic-raised);
+}
+
+.classic-window :is(.experience-item, .hover-lift):hover {
+  transform: none;
+}
+
+.classic-window .classic-feature,
+.classic-window footer {
+  background: var(--classic-navy);
+  color: #fff;
+}
+
+.classic-feature article:not([aria-roledescription]) {
+  color: var(--classic-ink);
+}
+
+.classic-feature article:not([aria-roledescription]) :is(p, div[class*="text-white"]):not([class*="bg-"]) {
+  color: var(--classic-ink);
+}
+
+.classic-feature article[aria-roledescription="slide"] > div {
+  background: #223e73;
+  box-shadow: inset 1px 1px #7894c4, inset -1px -1px #102044;
+  backdrop-filter: none;
+}
+
+.classic-window [class*="bg-[#ff640f]"] {
+  background: var(--classic-blue);
+}
+
+.classic-window [class*="bg-[#ff640f]"] > div {
+  rotate: none;
+  background: var(--classic-face);
+  box-shadow: var(--classic-sunken);
+}
+
+@media (min-width: 640px) {
+  .classic-hero {
+    grid-template-columns: minmax(150px, 260px) minmax(0, 1fr);
+  }
+}

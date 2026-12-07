@@ -17,7 +17,8 @@ const links = [
 ---
 
 <nav
-  class="mx-auto w-full max-w-[1280px] rounded-[1.35rem] bg-[#151515] px-3 py-2 text-white shadow-[0_18px_45px_rgba(17,17,17,0.16)] sm:rounded-[1.7rem] sm:px-4 lg:px-5 xl:px-6"
+  aria-label="Portfolio navigation"
+  class="classic-nav mx-auto w-full max-w-[1280px] rounded-[1.35rem] bg-[#151515] px-3 py-2 text-white shadow-[0_18px_45px_rgba(17,17,17,0.16)] sm:rounded-[1.7rem] sm:px-4 lg:px-5 xl:px-6"
 >
   <div class="flex items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
     <div class="hidden lg:flex lg:flex-wrap lg:items-center lg:justify-start lg:gap-2 xl:gap-3">
@@ -30,6 +31,7 @@ const links = [
               link.active &&
                 "bg-[#8f4714] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]",
             ]}
+            aria-current={link.active ? "location" : undefined}
             data-nav-link
             data-nav-target={link.href.slice(1)}
           >
@@ -80,6 +82,7 @@ const links = [
           <a
             href={link.href}
             class="rounded-full px-3 py-2 text-xs font-medium tracking-[0.01em] transition duration-200 hover:bg-white/10 sm:px-4 sm:text-sm xl:px-5 xl:py-2.5"
+            aria-current={link.active ? "location" : undefined}
             data-nav-link
             data-nav-target={link.href.slice(1)}
           >
@@ -114,6 +117,7 @@ const links = [
               link.active && "bg-[#8f4714] text-white",
             ]}
             data-mobile-nav-link
+            aria-current={link.active ? "location" : undefined}
             data-nav-link
             data-nav-target={link.href.slice(1)}
           >
@@ -136,20 +140,13 @@ const links = [
 
 <script>
   const initMobileNav = () => {
-    const activeClasses = [
-      "bg-[#8f4714]",
-      "text-white",
-      "shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]",
-    ]
-
     const setActiveLink = (targetId: string) => {
       document.querySelectorAll("[data-nav-link]").forEach((link) => {
         if (!(link instanceof HTMLAnchorElement)) return
 
         const isActive = link.dataset.navTarget === targetId
-        activeClasses.forEach((className) => {
-          link.classList.toggle(className, isActive)
-        })
+        if (isActive) link.setAttribute("aria-current", "location")
+        else link.removeAttribute("aria-current")
       })
     }
 

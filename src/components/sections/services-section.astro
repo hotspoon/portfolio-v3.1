@@ -1,50 +1,32 @@
 ---
 import { Image } from "astro:assets"
-import ArrowUpRightIcon from "@/components/ui/icons/arrow-up-right-icon.astro"
-import serviceBg from "@/assets/img/service-bg.png"
 
 const serviceCards = [
   {
-    title: "Reliable Product Delivery",
+    title: "Reusable UI and API integration",
     featured: false,
     image: "/illustrations/services/reliable-product-delivery.svg",
-    desc: "Reusable components, API integration, and delivery habits that help teams ship safely.",
+    desc: "I build shared components and integration adapters so related screens can reuse the same code.",
   },
   {
-    title: "Performance-Focused Frontend",
+    title: "Frontend performance",
     featured: true,
     image: "/illustrations/services/performance-focused-frontend.svg",
-    desc: "From code splitting to load-time improvements, I care about real user performance and stability.",
+    desc: "I use techniques like code splitting to reduce how much code a page loads up front.",
   },
   {
-    title: "Testing, Quality, and Scale",
+    title: "Testing and validation",
     featured: false,
     image: "/illustrations/services/testing-quality-scale.svg",
-    desc: "Unit testing, validation, and maintainable architecture for business-critical systems.",
+    desc: "I write unit and integration tests and add validation to application workflows.",
   },
 ]
 ---
 
 <section
   id="service"
-  class="relative overflow-hidden px-4 py-10 text-white sm:px-6 lg:px-8 xl:px-10"
+  class="classic-feature relative overflow-hidden px-4 py-10 text-white sm:px-6 lg:px-8 xl:px-10"
 >
-  <Image
-    src={serviceBg}
-    alt=""
-    class="absolute inset-0 h-full w-full object-cover"
-    widths={[480, 768, 1024, 1280]}
-    sizes="100vw"
-    format="avif"
-    quality={28}
-    loading="lazy"
-    decoding="async"
-  />
-  <div
-    class="absolute inset-0 rounded-[1.5rem] bg-[#121212]/88 sm:rounded-[2rem] xl:rounded-[2.5rem]"
-  >
-  </div>
-
   <div class="relative z-10 mx-auto max-w-[1080px]">
     <div
       data-nav-anchor="service"
@@ -60,9 +42,7 @@ const serviceCards = [
         class="max-w-[30rem] pt-1 text-sm leading-[1.45] text-white/82 lg:ml-auto lg:text-left lg:text-[15px]"
         data-reveal
       >
-        Beyond writing UI, I focus on the engineering habits that make modern
-        frontend teams effective: clean architecture, performance, testing,
-        integration quality, and dependable delivery.
+        These are the parts of frontend work I spend the most time on.
       </p>
     </div>
 
@@ -91,8 +71,6 @@ const serviceCards = [
             </div>
             <div class="h-px w-full bg-white/18" />
             <div class="relative overflow-hidden px-3 pt-7 pb-6 sm:px-4 sm:pt-9 sm:pb-7">
-              <div class="absolute top-4 right-4 left-4 h-6 rounded-t-[1.2rem] bg-[#8c8c8c]/36 blur-[0.5px] sm:top-5 sm:right-6 sm:left-6 sm:h-8 sm:rounded-t-[1.65rem]" />
-              <div class="absolute top-10 right-5 h-16 w-16 rounded-full bg-white/30 blur-xl sm:top-11 sm:right-7 sm:h-20 sm:w-20" />
               <div class="relative overflow-hidden rounded-[1.1rem] bg-white/94 shadow-[0_16px_30px_rgba(0,0,0,0.14)] sm:rounded-[1.35rem] xl:rounded-[1.55rem]">
                 <Image
                   src={card.image}
@@ -104,20 +82,11 @@ const serviceCards = [
                   decoding="async"
                 />
               </div>
-              <div class="absolute right-2 bottom-1 flex h-[4.35rem] w-[4.35rem] items-center justify-center rounded-full bg-[#1c2941] text-white shadow-[0_14px_24px_rgba(13,21,39,0.5)] sm:right-3 sm:bottom-2 sm:h-[5.4rem] sm:w-[5.4rem]">
-                <ArrowUpRightIcon class="h-7 w-7 sm:h-8 sm:w-8" />
-              </div>
             </div>
           </article>
         ))
       }
     </div>
 
-    <div class="mt-6 flex items-center justify-center gap-2.5">
-      <span class="h-2.5 w-10 rounded-full bg-[#f39a52]"></span>
-      <span class="h-3 w-3 rounded-full bg-white/95"></span>
-      <span class="h-3 w-3 rounded-full bg-white/85"></span>
-      <span class="h-3 w-3 rounded-full bg-white/55"></span>
-    </div>
   </div>
 </section>
