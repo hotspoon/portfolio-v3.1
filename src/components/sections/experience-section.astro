@@ -38,7 +38,7 @@ const experiences = [
 ]
 ---
 
-<section id="resume" class="px-4 py-12 sm:px-6 sm:py-16 lg:px-8 xl:px-10">
+<section id="resume" class="px-5 py-6 sm:px-8 sm:py-8 lg:px-10 xl:px-12">
   <div class="mx-auto max-w-[1180px]">
     <div class="text-center" data-nav-anchor="resume">
       <h2
@@ -48,26 +48,26 @@ const experiences = [
       </h2>
     </div>
 
-    <div class="mt-10 grid gap-y-6 sm:mt-14 sm:gap-y-8 xl:mt-16 xl:gap-y-10">
+    <div class="mt-5 grid gap-y-4 sm:mt-6 sm:gap-y-5 xl:gap-y-6">
       {
         experiences.map((item, index) => (
           <div
-            class="experience-item rounded-[1.5rem] border border-[#e7ecf3] bg-[#f8fafc] p-5 opacity-0 shadow-[0_8px_24px_rgba(35,43,59,0.05)] transition-transform duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(35,43,59,0.10)] sm:p-6 xl:grid xl:grid-cols-[minmax(0,1fr)_90px_minmax(0,1fr)] xl:items-start xl:gap-x-14 xl:rounded-[2rem] xl:border-none xl:bg-transparent xl:p-0 xl:shadow-none xl:hover:translate-y-0 xl:hover:shadow-none"
-            style={`transition-delay: ${index * 110}ms;`}
+            class="experience-item rounded-[1.5rem] border border-[#e7ecf3] bg-[#f8fafc] p-4 opacity-0 shadow-[0_8px_24px_rgba(35,43,59,0.05)] sm:p-5 xl:grid xl:grid-cols-[minmax(0,1fr)_90px_minmax(0,1fr)] xl:items-start xl:gap-x-6 xl:rounded-[2rem] xl:border-none xl:bg-transparent xl:px-3 xl:py-0 xl:shadow-none"
+            style={`transition-delay: ${index * 110}ms, ${index * 110}ms, 0ms;`}
             data-experience-item
           >
-            <div class="experience-panel rounded-[1.3rem] transition-colors duration-300 xl:-mx-4 xl:px-4 xl:py-3 xl:hover:bg-[#f8fafc]">
+            <div class="experience-panel rounded-[1.3rem] xl:px-4 xl:py-3">
               <h3 class="text-[1.65rem] leading-[1.08] font-black tracking-[-0.05em] text-[#243244] sm:text-[2rem] xl:text-3xl">
                 {item.company}
               </h3>
-              <p class="mt-2 text-sm text-[#97a1b2] sm:text-base xl:text-[1.1rem]">
+              <p class="mt-2 text-sm text-[#454a54] sm:text-base xl:text-[1.1rem]">
                 {item.date}
               </p>
             </div>
 
             <div class="relative mx-auto hidden h-full w-[90px] justify-center xl:flex">
               {index !== experiences.length - 1 && (
-                <div class="experience-line absolute top-8 bottom-[-3.5rem] left-1/2 w-px -translate-x-1/2 border-l-2 border-dashed border-[#3b4354]" />
+                <div class="experience-line absolute top-8 -bottom-8 left-1/2 w-px -translate-x-1/2 border-l-2 border-dashed border-[#3b4354]" />
               )}
 
               <div
@@ -78,12 +78,12 @@ const experiences = [
               />
             </div>
 
-            <div class="experience-panel mt-4 rounded-[1.3rem] border-t border-[#e4e9f0] pt-4 text-left transition-colors duration-300 xl:-mx-4 xl:mt-0 xl:border-t-0 xl:px-4 xl:py-3 xl:pt-3 xl:hover:bg-[#f8fafc]">
+            <div class="experience-panel mt-3 rounded-[1.3rem] border-t border-[#e4e9f0] pt-3 text-left xl:mt-0 xl:border-t-0 xl:px-4 xl:py-3">
               <h3 class="text-[1.65rem] leading-[1.08] font-black tracking-[-0.05em] text-[#243244] sm:text-[2rem] xl:text-3xl">
                 {item.role}
               </h3>
               {item.desc && (
-                <p class="mt-2 max-w-[520px] text-sm leading-6 text-[#97a1b2] sm:text-base sm:leading-7 xl:max-w-[420px] xl:text-[1.1rem] xl:leading-8">
+                <p class="mt-2 max-w-[520px] text-sm leading-6 text-[#30343d] sm:text-base sm:leading-7 xl:max-w-[420px] xl:text-[1.1rem] xl:leading-8">
                   {item.desc}
                 </p>
               )}
@@ -136,7 +136,7 @@ const experiences = [
     transition:
       opacity 700ms ease,
       transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 280ms ease;
+      background-color 150ms ease;
   }
 
   .experience-item.is-visible {
@@ -170,6 +170,12 @@ const experiences = [
   .experience-item.is-visible .experience-line {
     transform: translateX(-50%) scaleY(1);
     opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #resume .experience-item:hover {
+      background-color: #e4e1d9;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

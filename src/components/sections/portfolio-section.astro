@@ -155,7 +155,7 @@ const landingPageProjects = [
           <span class="text-[#b35a1a]"> with impact</span>
         </h2>
         <p
-          class="mt-4 max-w-[700px] text-sm leading-7 text-[#667085] sm:text-base sm:leading-8"
+          class="mt-4 max-w-[700px] text-sm leading-7 text-[#30343d] sm:text-base sm:leading-8"
           data-reveal
         >
           Production work for BRI, Maybank, Telkom, and GDC.
@@ -178,7 +178,7 @@ const landingPageProjects = [
             class:list={[
               "hover-lift flex h-full flex-col rounded-[1.6rem] border p-5 shadow-[0_18px_42px_rgba(28,41,65,0.06)] sm:rounded-[1.9rem] sm:p-6 xl:p-7",
               item.tone === "dark" &&
-                "border-[#243244] bg-[#243244] text-white",
+                "border-[#243244] bg-[#243244] text-[#243244]",
               item.tone === "orange" &&
                 "border-[#ffd8ba] bg-[linear-gradient(180deg,#fff8f2_0%,#fff2e8_100%)] text-[#243244]",
               item.tone === "light" &&
@@ -214,26 +214,17 @@ const landingPageProjects = [
 
             <div class="flex flex-wrap items-center gap-3 text-sm">
               <span
-                class:list={[
-                  "rounded-full px-3 py-1 font-semibold",
-                  item.tone === "dark"
-                    ? "bg-white/10 text-[#f8c89d]"
-                    : "bg-white text-[#c96b1d] shadow-[0_8px_18px_rgba(28,41,65,0.06)]",
-                ]}
+                class="rounded-full px-3 py-1 font-semibold bg-white text-[#824012] shadow-[0_8px_18px_rgba(28,41,65,0.06)]"
               >
                 {item.role}
               </span>
               <span
-                class:list={[
-                  item.tone === "dark" ? "text-white/65" : "text-[#7b8799]",
-                ]}
+                class="text-[#454a54]"
               >
                 {item.company}
               </span>
               <span
-                class:list={[
-                  item.tone === "dark" ? "text-white/65" : "text-[#7b8799]",
-                ]}
+                class="text-[#454a54]"
               >
                 {item.period}
               </span>
@@ -246,18 +237,12 @@ const landingPageProjects = [
             <div class="mt-6 space-y-4">
               <div>
                 <p
-                  class:list={[
-                    "text-xs font-semibold tracking-[0.08em] uppercase",
-                    item.tone === "dark" ? "text-[#f8c89d]" : "text-[#b35a1a]",
-                  ]}
+                  class="text-xs font-semibold tracking-[0.08em] uppercase text-[#b35a1a]"
                 >
                   Scope
                 </p>
                 <p
-                  class:list={[
-                    "mt-2 text-sm leading-7 sm:text-base sm:leading-8",
-                    item.tone === "dark" ? "text-white/78" : "text-[#667085]",
-                  ]}
+                  class="mt-2 text-sm leading-7 sm:text-base sm:leading-8 text-[#30343d]"
                 >
                   {item.challenge}
                 </p>
@@ -265,18 +250,12 @@ const landingPageProjects = [
 
               <div>
                 <p
-                  class:list={[
-                    "text-xs font-semibold tracking-[0.08em] uppercase",
-                    item.tone === "dark" ? "text-[#f8c89d]" : "text-[#b35a1a]",
-                  ]}
+                  class="text-xs font-semibold tracking-[0.08em] uppercase text-[#b35a1a]"
                 >
                   Impact
                 </p>
                 <p
-                  class:list={[
-                    "mt-2 text-sm leading-7 sm:text-base sm:leading-8",
-                    item.tone === "dark" ? "text-white/88" : "text-[#475467]",
-                  ]}
+                  class="mt-2 text-sm leading-7 sm:text-base sm:leading-8 text-[#475467]"
                 >
                   {item.impact}
                 </p>
@@ -286,12 +265,7 @@ const landingPageProjects = [
             <div class="mt-6 flex flex-wrap gap-2.5">
               {item.stack.map((tag) => (
                 <span
-                  class:list={[
-                    "rounded-full px-3 py-2 text-sm font-medium",
-                    item.tone === "dark"
-                      ? "bg-white/10 text-white"
-                      : "bg-white text-[#475467] shadow-[0_8px_18px_rgba(28,41,65,0.05)]",
-                  ]}
+                  class="rounded-full px-3 py-2 text-sm font-medium bg-white text-[#475467] shadow-[0_8px_18px_rgba(28,41,65,0.05)]"
                 >
                   {tag}
                 </span>
@@ -318,7 +292,7 @@ const landingPageProjects = [
             Product pages
           </h3>
           <p
-            class="mt-3 max-w-[720px] text-sm leading-7 text-[#667085] sm:text-base sm:leading-8"
+            class="mt-3 max-w-[720px] text-sm leading-7 text-[#30343d] sm:text-base sm:leading-8"
           >
             Personal projects with live demos.
           </p>
@@ -337,7 +311,7 @@ const landingPageProjects = [
                 item.accent === "ocean" &&
                   "border-[#c8e4eb] bg-[linear-gradient(125deg,#effbfc_0%,#e1f4f8_50%,#d7edf5_100%)] text-[#183945]",
                 item.accent === "ink" &&
-                  "border-[#243244] bg-[#243244] text-white",
+                  "border-[#243244] bg-[#243244] text-[#243244]",
                 item.accent === "cream" &&
                   "border-[#f0d9c8] bg-[linear-gradient(180deg,#fffaf5_0%,#fff0e4_100%)] text-[#243244]",
               ]}
@@ -381,14 +355,14 @@ const landingPageProjects = [
                       <span class="rounded-full bg-white/75 px-3 py-1 text-sm font-bold text-[#a34c16] shadow-[0_8px_18px_rgba(28,41,65,0.06)]">
                         {item.type}
                       </span>
-                      <span class="text-xs font-semibold tracking-[0.12em] uppercase opacity-55">
+                      <span class="text-xs font-semibold tracking-[0.12em] uppercase text-[#454a54]">
                         Featured build
                       </span>
                     </div>
                     <h4 class="mt-6 text-[2rem] leading-[0.96] font-black tracking-[-0.065em] sm:text-[2.7rem]">
                       {item.title}
                     </h4>
-                    <p class="mt-4 max-w-[470px] text-sm leading-7 opacity-75 sm:text-base sm:leading-8">
+                    <p class="mt-4 max-w-[470px] text-sm leading-7 text-[#30343d] sm:text-base sm:leading-8">
                       {item.summary}
                     </p>
                     <div class="mt-6 flex flex-wrap gap-2.5">
@@ -444,12 +418,7 @@ const landingPageProjects = [
                       {item.title}
                     </h4>
                     <p
-                      class:list={[
-                        "mt-3 text-sm leading-7 sm:text-base sm:leading-8",
-                        item.accent === "ink"
-                          ? "text-white/80"
-                          : "text-[#667085]",
-                      ]}
+                      class="mt-3 text-sm leading-7 sm:text-base sm:leading-8 text-[#30343d]"
                     >
                       {item.summary}
                     </p>

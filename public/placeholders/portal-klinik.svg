@@ -6,7 +6,7 @@
   <rect x="128" y="120" width="101" height="468" rx="28" fill="#243244"/>
   <rect x="278" y="120" width="790" height="104" rx="28" fill="#FFF4EA"/>
   <text x="318" y="170" fill="#243244" font-family="Arial, sans-serif" font-size="34" font-weight="700">Portal Klinik</text>
-  <text x="318" y="204" fill="#7B8799" font-family="Arial, sans-serif" font-size="20">Employee, inventory, and doctor scheduling</text>
+  <text x="318" y="204" fill="#454A54" font-family="Arial, sans-serif" font-size="20">Employee, inventory, and doctor scheduling</text>
   <rect x="278" y="258" width="252" height="160" rx="28" fill="#F8FAFC"/>
   <path d="M378 298H430V338H470V390H430V430H378V390H338V338H378V298Z" fill="#F39A52"/>
   <rect x="566" y="258" width="230" height="160" rx="28" fill="#243244"/>
